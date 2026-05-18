@@ -1,0 +1,9 @@
+[submodule "chadwm"]
+	path = chadwm
+	url = https://github.com/Mateusbrbza/chadwm-settings.git
+[submodule "ide-settings"]
+	path = ide-settings
+	url = https://github.com/Mateusbrbza/IDE-Settings.git
+[submodule "tundra-theme"]
+	path = tundra-theme
+	url = https://github.com/Mateusbrbza/tundra-theme.git
