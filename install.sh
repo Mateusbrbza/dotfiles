@@ -3,14 +3,14 @@
 # Usage: ./install.sh [-y] [STEP...]
 #
 #   -y      does not ask anything
-#   STEP    runs only the given steps, in this order: packages fonts links shell tmux nvim apps dadwm
+#   STEP    runs only the given steps, in this order: packages fonts links shell tmux nvim claude apps dadwm
 #
 # It can be run again: what is already done is skipped. Files that would be
 # replaced are moved to ~/.dotfiles-backup-DATE first.
 
 set -euo pipefail
 
-STEPS=(packages fonts links shell tmux nvim apps dadwm)
+STEPS=(packages fonts links shell tmux nvim claude apps dadwm)
 
 PACKAGES=(
   git curl ca-certificates unzip xz-utils fontconfig build-essential
@@ -118,6 +118,7 @@ install_links() {
   # what is only for this machine goes in ~/.bashrc.local and ~/.zshrc.local
   link bash/.bashrc "$HOME/.bashrc"
   link zsh/.zshrc "$HOME/.zshrc"
+  link claude/profiles.sh "$config/claude-profiles.sh"
   link alacritty/alacritty.toml "$config/alacritty/alacritty.toml"
   link alacritty/themes/tundra.toml "$config/alacritty/themes/tundra.toml"
   link tmux/tmux.conf "$config/tmux/tmux.conf"
@@ -160,6 +161,18 @@ install_nvim() {
   submodule nvim
   link nvim "$config/nvim"
   info "the plugins are installed the first time you open nvim"
+}
+
+install_claude() {
+  step "Claude Code"
+  if command -v claude >/dev/null || [ -x "$HOME/.local/bin/claude" ]; then
+    info "already installed"
+  else
+    curl -fsSL --retry 3 -o "$tmp/claude.sh" https://claude.ai/install.sh
+    bash "$tmp/claude.sh"
+  fi
+  link claude/profiles.sh "$config/claude-profiles.sh"
+  info "log in to each account with claude-personal and claude-work"
 }
 
 install_apps() {

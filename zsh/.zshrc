@@ -53,11 +53,8 @@ alias tmuxterm="tmux new-session"
 alias lg="lazygit"
 alias recompile-wm='~/.config/dadwm/scripts/recompile.sh'
 
-alias claude-personal='CLAUDE_CONFIG_DIR=~/.claude-personal claude'
-alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work claude'
-
-alias nvim-personal='CLAUDE_CONFIG_DIR=~/.claude-personal nvim'
-alias nvim-work='CLAUDE_CONFIG_DIR=~/.claude-work nvim'
-
 # Settings of this machine only, not in the repository
 [ -f ~/.zshrc.local ] && . ~/.zshrc.local
+
+# Claude Code profiles: after the file above, which can change them
+[ -f ~/.config/claude-profiles.sh ] && . ~/.config/claude-profiles.sh

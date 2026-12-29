@@ -18,6 +18,7 @@ It asks for the `sudo` password when needed, and can be run again at any time. `
 | `shell` | Clones oh-my-bash and nvm, and installs Node.js 22 |
 | `tmux` | Clones tpm and the plugins listed in `tmux.conf` |
 | `nvim` | Installs Neovim from snap and links its settings |
+| `claude` | Installs Claude Code and the profiles for more than one account |
 | `apps` | htop settings, Bluetooth audio quality and Firefox as the default browser |
 | `dadwm` | Asks first, then runs [dadwm's own installer](https://github.com/Mateusbrbza/dadwm#installation), which also compiles eww (a few minutes) |
 
@@ -35,7 +36,8 @@ Whatever would be replaced is moved to `~/.dotfiles-backup-DATE`, with the same 
 4. **Neovim:** open `nvim` once and wait for the plugins and language servers to install, then reopen it.
 5. **Settings of that machine only**, such as work aliases and tokens: put them in `~/.bashrc.local` and `~/.zshrc.local`. They are read at the end of each shell, and never go to the repository.
 6. **Obsidian:** apply the theme to each vault, as in [APPS.md](APPS.md#obsidian).
-7. **Hardware:** if it is not the same computer, see [what depends on it](MACHINE.md#what-depends-on-this-machine).
+7. **Claude Code:** log in to each account, as in [CLAUDE_CODE.md](CLAUDE_CODE.md).
+8. **Hardware:** if it is not the same computer, see [what depends on it](MACHINE.md#what-depends-on-this-machine).
 
 Apps I also use, which the script does not install: Firefox, Discord, Slack, Obsidian, Steam, Docker and KeePassXC.
 
@@ -49,6 +51,7 @@ git submodule update --init
 mkdir -p ~/.config/{alacritty,tmux}/themes ~/.config/fontconfig
 ln -s "$PWD/bash/.bashrc" ~/.bashrc
 ln -s "$PWD/zsh/.zshrc" ~/.zshrc
+ln -s "$PWD/claude/profiles.sh" ~/.config/claude-profiles.sh
 ln -s "$PWD/alacritty/alacritty.toml" ~/.config/alacritty/
 ln -s "$PWD/alacritty/themes/tundra.toml" ~/.config/alacritty/themes/
 ln -s "$PWD/tmux/tmux.conf" ~/.config/tmux/

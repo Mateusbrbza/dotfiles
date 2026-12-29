@@ -1,0 +1,4 @@
+# Claude Code logins, settings and history, in case a profile is ever copied here
+.claude*
+.credentials.json
+*.local

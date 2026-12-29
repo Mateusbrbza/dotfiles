@@ -36,7 +36,7 @@ Comes from [nvm](https://github.com/nvm-sh/nvm). The script installs version 22:
 | `lg` | lazygit |
 | `tmuxterm` | New tmux session |
 | `recompile-wm` | Rebuilds and restarts dadwm |
-| `claude-personal` / `claude-work` | Claude Code with each account |
+| `claude-personal` / `claude-work` | Claude Code with each [account](CLAUDE_CODE.md) |
 | `nvim-personal` / `nvim-work` | Neovim with each Claude Code account |
 
 ## This machine only

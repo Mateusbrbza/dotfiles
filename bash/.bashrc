@@ -83,16 +83,18 @@ elif [ -f /usr/share/doc/fzf/examples/key-bindings.bash ]; then
   . /usr/share/doc/fzf/examples/key-bindings.bash
 fi
 
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+
 alias tmuxterm="tmux new-session"
 alias lg="lazygit"
 alias recompile-wm='~/.config/dadwm/scripts/recompile.sh'
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
-alias claude-personal='CLAUDE_CONFIG_DIR=~/.claude-personal claude'
-alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work claude'
-
-alias nvim-personal='CLAUDE_CONFIG_DIR=~/.claude-personal nvim'
-alias nvim-work='CLAUDE_CONFIG_DIR=~/.claude-work nvim'
-
 # Settings of this machine only, not in the repository
 [ -f ~/.bashrc.local ] && . ~/.bashrc.local
+
+# Claude Code profiles: after the file above, which can change them
+[ -f ~/.config/claude-profiles.sh ] && . ~/.config/claude-profiles.sh
