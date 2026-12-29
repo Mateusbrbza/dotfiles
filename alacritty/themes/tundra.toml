@@ -1,0 +1,36 @@
+# Colors (Tundra)
+# Derived from Catppuccin Mocha with Tailwind gray-900 backgrounds
+
+[colors.primary]
+background = '#111827'
+foreground = '#FFFFFF'
+
+[colors.cursor]
+text   = '#111827'
+cursor = '#A5B4FC'
+
+[colors.selection]
+text       = '#111827'
+background = '#3e4554'
+
+# Normal colors
+[colors.normal]
+black   = '#1e2534'
+red     = '#FCA5A5'
+green   = '#B5E8B0'
+yellow  = '#E8D4B0'
+blue    = '#A5B4FC'
+magenta = '#ff8e8e'
+cyan    = '#B5E8B0'
+white   = '#FFFFFF'
+
+# Bright colors
+[colors.bright]
+black   = '#3e4554'
+red     = '#FCA5A5'
+green   = '#B5E8B0'
+yellow  = '#E8D4B0'
+blue    = '#A5B4FC'
+magenta = '#ff8e8e'
+cyan    = '#B5E8B0'
+white   = '#FFFFFF'

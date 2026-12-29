@@ -36,10 +36,28 @@ zstyle ':completion:*' verbose true
 zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
 zstyle ':completion:*:kill:*' command 'ps -u $USER -o pid,%cpu,tty,cputime,cmd'
 
+# Runs git fetch in the background when entering a repository (tmux plugin)
 tmux-git-autofetch() {
-
-(/home/mateusbrbza/.config/tmux/plugins/tmux-git-autofetch/git-autofetch.tmux --current &)
-
+  local script=~/.config/tmux/plugins/tmux-git-autofetch/git-autofetch.tmux
+  [[ -n $TMUX && -x $script ]] && ($script --current &)
 }
+autoload -Uz add-zsh-hook
 add-zsh-hook chpwd tmux-git-autofetch
-    
+
+export PATH="$HOME/.local/bin:$PATH"
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+alias tmuxterm="tmux new-session"
+alias lg="lazygit"
+alias recompile-wm='~/.config/dadwm/scripts/recompile.sh'
+
+alias claude-personal='CLAUDE_CONFIG_DIR=~/.claude-personal claude'
+alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work claude'
+
+alias nvim-personal='CLAUDE_CONFIG_DIR=~/.claude-personal nvim'
+alias nvim-work='CLAUDE_CONFIG_DIR=~/.claude-work nvim'
+
+# Settings of this machine only, not in the repository
+[ -f ~/.zshrc.local ] && . ~/.zshrc.local
