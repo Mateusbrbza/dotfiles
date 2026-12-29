@@ -3,18 +3,18 @@
 # Usage: ./install.sh [-y] [STEP...]
 #
 #   -y      does not ask anything
-#   STEP    runs only the given steps, in this order: packages fonts links shell tmux nvim dadwm
+#   STEP    runs only the given steps, in this order: packages fonts links shell tmux nvim apps dadwm
 #
 # It can be run again: what is already done is skipped. Files that would be
 # replaced are moved to ~/.dotfiles-backup-DATE first.
 
 set -euo pipefail
 
-STEPS=(packages fonts links shell tmux nvim dadwm)
+STEPS=(packages fonts links shell tmux nvim apps dadwm)
 
 PACKAGES=(
   git curl ca-certificates unzip xz-utils fontconfig build-essential
-  alacritty tmux zsh fzf ripgrep fd-find xclip
+  alacritty tmux zsh fzf ripgrep fd-find xclip htop xdg-utils
   # used by Neovim's language servers and formatters
   python3-venv golang-go
 )
@@ -160,6 +160,32 @@ install_nvim() {
   submodule nvim
   link nvim "$config/nvim"
   info "the plugins are installed the first time you open nvim"
+}
+
+install_apps() {
+  step "Apps"
+  # copied and not linked, because htop writes to this file when it closes
+  if [ -e "$config/htop/htoprc" ]; then
+    info "htop already has settings; to use these: cp $repo/htop/htoprc $config/htop/"
+  else
+    mkdir -p "$config/htop"
+    cp "$repo/htop/htoprc" "$config/htop/htoprc"
+    info "installed the htop settings"
+  fi
+
+  # WirePlumber 0.5 changed the format of its settings
+  if dpkg --compare-versions "$(dpkg-query -W -f '${Version}' wireplumber 2>/dev/null || echo 0)" gt 0.5~ ||
+    ! command -v wireplumber >/dev/null; then
+    warn "Bluetooth audio: the LDAC setting is only for WirePlumber 0.4, skipped"
+  else
+    link wireplumber/51-ldac-quality.lua "$config/wireplumber/bluetooth.lua.d/51-ldac-quality.lua"
+  fi
+
+  local browser=firefox_firefox.desktop # the snap that comes with Ubuntu
+  if [ -e "/var/lib/snapd/desktop/applications/$browser" ]; then
+    xdg-settings set default-web-browser "$browser" && info "Firefox is the default browser" ||
+      warn "could not set the default browser"
+  fi
 }
 
 install_dadwm() {

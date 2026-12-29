@@ -26,6 +26,7 @@ Dark blue background with pastel colors, based on [nvim-tundra](https://github.c
 | Side menu (eww) | `dadwm/eww/scss/themes/tundra.scss` |
 | rofi | `dadwm/rofi/themes/tundra.rasi` |
 | GTK apps | `dadwm/gtk/gtk.css`, applied by `dadwm/scripts/gtk-theme.sh` |
+| Obsidian | `obsidian/Tundra/theme.css` |
 | System monitor and Bluetooth panels | `PALETTE` in `dadwm/scripts/panel.py` |
 
 Icons are Papirus with indigo folders, the cursor is Bibata Modern Ice, and the font is JetBrainsMono Nerd Font everywhere.

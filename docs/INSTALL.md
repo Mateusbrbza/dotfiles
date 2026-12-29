@@ -18,6 +18,7 @@ It asks for the `sudo` password when needed, and can be run again at any time. `
 | `shell` | Clones oh-my-bash and nvm, and installs Node.js 22 |
 | `tmux` | Clones tpm and the plugins listed in `tmux.conf` |
 | `nvim` | Installs Neovim from snap and links its settings |
+| `apps` | htop settings, Bluetooth audio quality and Firefox as the default browser |
 | `dadwm` | Asks first, then runs [dadwm's own installer](https://github.com/Mateusbrbza/dadwm#installation), which also compiles eww (a few minutes) |
 
 Whatever would be replaced is moved to `~/.dotfiles-backup-DATE`, with the same folders inside.
@@ -33,7 +34,8 @@ Whatever would be replaced is moved to `~/.dotfiles-backup-DATE`, with the same 
 3. **SSH key for GitHub:** `ssh-keygen -t ed25519`, then add `~/.ssh/id_ed25519.pub` at [github.com/settings/keys](https://github.com/settings/keys).
 4. **Neovim:** open `nvim` once and wait for the plugins and language servers to install, then reopen it.
 5. **Settings of that machine only**, such as work aliases and tokens: put them in `~/.bashrc.local` and `~/.zshrc.local`. They are read at the end of each shell, and never go to the repository.
-6. **Hardware:** if it is not the same computer, see [what depends on it](MACHINE.md#what-depends-on-this-machine).
+6. **Obsidian:** apply the theme to each vault, as in [APPS.md](APPS.md#obsidian).
+7. **Hardware:** if it is not the same computer, see [what depends on it](MACHINE.md#what-depends-on-this-machine).
 
 Apps I also use, which the script does not install: Firefox, Discord, Slack, Obsidian, Steam, Docker and KeePassXC.
 

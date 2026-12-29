@@ -14,6 +14,9 @@ The settings I use every day: terminal, tmux, shell, editor and desktop, all in 
 | `tmux/` | tmux, its plugins and the tundra status bar | `~/.config/tmux` |
 | `bash/` | The shell I use, with oh-my-bash | `~/.bashrc` |
 | `zsh/` | zsh, the alternative | `~/.zshrc` |
+| `obsidian/` | Tundra theme for Obsidian | Each vault, with `obsidian/install.sh` |
+| `htop/` | htop settings | `~/.config/htop` |
+| `wireplumber/` | Bluetooth audio quality | `~/.config/wireplumber` |
 | `fontconfig/` | JetBrainsMono Nerd Font as the font of the system | `~/.config/fontconfig` |
 
 ## New machine
@@ -37,4 +40,5 @@ To install only a part, name the steps: `./install.sh links tmux`. `./install.sh
 - [tmux](docs/TMUX.md): installation, plugins and keys
 - [Alacritty](docs/ALACRITTY.md): installation and settings
 - [Shell](docs/SHELL.md): bash, zsh and the aliases
+- [Apps](docs/APPS.md): Obsidian, htop, Bluetooth audio and the default browser
 - [Theme](docs/THEME.md): the tundra colors and where each program gets them

@@ -1,0 +1,89 @@
+/* Tundra: the colors of docs/THEME.md, through Obsidian's own variables. Dark mode only. */
+
+.theme-dark {
+  --accent-h: 230;
+  --accent-s: 94%;
+  --accent-l: 82%;
+
+  --color-base-00: #111827;
+  --color-base-05: #131a29;
+  --color-base-10: #1a2130;
+  --color-base-20: #1e2534;
+  --color-base-25: #282f3e;
+  --color-base-30: #323948;
+  --color-base-35: #3e4554;
+  --color-base-40: #545b6a;
+  --color-base-50: #6d7483;
+  --color-base-60: #9aa3b5;
+  --color-base-70: #b8bfcc;
+  --color-base-100: #ffffff;
+
+  --color-red: #fca5a5;
+  --color-red-rgb: 252, 165, 165;
+  --color-orange: #fbc19d;
+  --color-orange-rgb: 251, 193, 157;
+  --color-yellow: #e8d4b0;
+  --color-yellow-rgb: 232, 212, 176;
+  --color-green: #b5e8b0;
+  --color-green-rgb: 181, 232, 176;
+  --color-cyan: #89dceb;
+  --color-cyan-rgb: 137, 220, 235;
+  --color-blue: #a5b4fc;
+  --color-blue-rgb: 165, 180, 252;
+  --color-purple: #bdb0e4;
+  --color-purple-rgb: 189, 176, 228;
+  --color-pink: #ff8e8e;
+  --color-pink-rgb: 255, 142, 142;
+
+  --background-primary: #111827;
+  --background-primary-alt: #1a2130;
+  --background-secondary: #1a2130;
+  --background-secondary-alt: #1e2534;
+  --background-modifier-border: #282f3e;
+  --background-modifier-border-hover: #3e4554;
+  --background-modifier-border-focus: #a5b4fc;
+
+  --titlebar-background: #111827;
+  --titlebar-background-focused: #111827;
+  --ribbon-background: #111827;
+  --tab-container-background: #1a2130;
+  --divider-color: #1e2534;
+  --modal-border-color: #a5b4fc;
+  --prompt-border-color: #a5b4fc;
+
+  --text-normal: #f3f4f6;
+  --text-muted: #9aa3b5;
+  --text-faint: #6d7483;
+  --text-accent: #a5b4fc;
+  --text-accent-hover: #c7d0fd;
+  /* the accent is light, so what goes on top of it is dark */
+  --text-on-accent: #111827;
+  --text-on-accent-inverted: #111827;
+  --interactive-accent: #a5b4fc;
+  --interactive-accent-hover: #c7d0fd;
+  --text-selection: rgba(165, 180, 252, 0.25);
+  --text-highlight-bg: #5c4c2c;
+
+  --h1-color: #a5b4fc;
+  --h2-color: #b5e8b0;
+  --h3-color: #fbc19d;
+  --h4-color: #e8d4b0;
+  --h5-color: #ff8e8e;
+  --h6-color: #9aa3b5;
+
+  --bold-color: #ffffff;
+  --link-external-color: #89dceb;
+  --blockquote-border-color: #a5b4fc;
+  --tag-color: #a5b4fc;
+  --tag-background: #282f3e;
+  --checkbox-marker-color: #111827;
+  --code-background: #1e2534;
+  --code-normal: #fbc19d;
+  --table-header-background: #1e2534;
+
+  --graph-node: #a5b4fc;
+  --graph-node-unresolved: #545b6a;
+  --graph-node-tag: #b5e8b0;
+  --graph-node-attachment: #e8d4b0;
+  --graph-line: #323948;
+}

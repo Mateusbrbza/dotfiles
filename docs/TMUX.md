@@ -60,4 +60,6 @@ Needs tmux 3.1 or newer, which is when it started reading `~/.config/tmux`. If t
 
 To add one, include a `set -g @plugin '...'` line in `tmux.conf`, reload and press `prefix` `I`.
 
+tmux-git-autofetch adds a line to your crontab, which looks for open repositories every minute while tmux is running. It does so when the plugin loads, and the line stays after the plugin is removed: delete it with `crontab -e`.
+
 continuum saves from the right side of the status bar. That is why `status-right` is empty in the theme and not removed: a theme that sets it after the plugins load stops the automatic saving.
